@@ -1,0 +1,6 @@
+scenario,mode,delay_view,rc_view,purpose,status
+FUNC_SETUP,functional,slow_or_max,max_rc,setup,TBD
+FUNC_HOLD,functional,fast_or_min,min_rc,hold,TBD
+SCAN_SHIFT,scan_shift,library_appropriate,rc_appropriate,scan shift timing,TBD
+AT_SPEED_CAPTURE,capture,slow_or_max,max_rc,transition ATPG capture,TBD
+JTAG,jtag,library_appropriate,rc_appropriate,TCK timing,TBD

@@ -1,0 +1,22 @@
+{
+  "dft_drc_violations": null,
+  "scan_chain_imbalance_pct": null,
+  "stuck_at_coverage_pct": null,
+  "transition_coverage_pct": null,
+  "scan_lockup_clean": null,
+  "wrapper_drc_clean": null,
+  "post_repair_mbist_clean": null,
+  "formal_equiv_clean": null,
+  "setup_wns_ns": null,
+  "hold_wns_ns": null,
+  "si_setup_wns_ns": null,
+  "si_hold_wns_ns": null,
+  "noise_clean": null,
+  "low_power_dft_clean": null,
+  "em_clean": null,
+  "antenna_unwaived": null,
+  "density_clean": null,
+  "erc_unwaived": null,
+  "drc_unwaived": null,
+  "lvs_clean": null
+}

@@ -1,0 +1,17 @@
+instance,clock_domain,x_um,y_um
+u_core/r0_q0,clk_core,10,10
+u_core/r0_q1,clk_core,20,10
+u_core/r1_q0,clk_core,30,10
+u_core/r1_q1,clk_core,40,10
+u_core/r2_q0,clk_core,10,20
+u_core/r2_q1,clk_core,20,20
+u_core/r3_q0,clk_core,30,20
+u_core/r3_q1,clk_core,40,20
+u_mem/status0,clk_mem,70,10
+u_mem/status1,clk_mem,80,10
+u_mem/status2,clk_mem,70,20
+u_mem/status3,clk_mem,80,20
+u_test/tap0,tck,110,10
+u_test/tap1,tck,120,10
+u_test/ijtag0,tck,110,20
+u_test/ijtag1,tck,120,20

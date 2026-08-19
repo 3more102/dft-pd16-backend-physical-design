@@ -1,0 +1,18 @@
+project: DFT-PD16
+version: 3.0.0
+partitions:
+  - name: CORE_TILE
+    contents: [compute, lbist, scan]
+    target_utilization: 0.65
+  - name: MEM_TEST_TILE
+    contents: [sram_macro, mbist, bisr]
+    target_utilization: 0.55
+    macro_halo: pdk_dependent
+  - name: TEST_ACCESS_TILE
+    contents: [jtag_tap, boundary_scan, ijtag]
+    target_utilization: 0.50
+interfaces:
+  timing_models: required
+  physical_abstracts: required
+  scan_endpoints: required
+  power_intent: required_if_multivoltage

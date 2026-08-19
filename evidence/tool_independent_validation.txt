@@ -1,0 +1,21 @@
+DFT-PD16 v2.0.0 — tool-independent validation
+
+PASS: 8 ALU vectors, core sequence, LFSR/MISR checks; signature=0xFFFF
+PASS: MBIST March model detects injected stuck-at-0 and stuck-at-1 faults
+PASS: repository integrity (scan/MBIST/JTAG required-artifact checks)
+PASS: Python sources compile
+PASS: Tcl source files are syntactically complete
+PASS: signoff scorecard generator executes
+PASS: SHA-256 handoff manifest generator executes
+
+EXPECTED INCOMPLETE ITEMS WITHOUT EXTERNAL EDA/PDK:
+- scan-inserted netlist
+- post-route netlist
+- ATPG stuck-at/transition reports
+- Formality report
+- setup/hold signoff reports
+- IR/EM
+- DRC/LVS
+- final stream-out
+
+No PPA, ATPG coverage, timing or foundry signoff numbers are claimed by this evidence file.

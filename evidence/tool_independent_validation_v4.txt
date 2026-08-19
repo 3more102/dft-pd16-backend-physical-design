@@ -1,0 +1,120 @@
+python3 reference/run_reference_tests.py
+PASS: 8 ALU vectors, core sequence, LFSR/MISR checks; signature=0xFFFF
+python3 reference/test_mbist_algorithm.py
+PASS: MBIST March model detects injected stuck-at-0 and stuck-at-1 faults
+python3 reference/test_bisr_model.py
+PASS: BISR first-failure row repair maps to physical spare row 64
+python3 reference/test_bisr_end_to_end.py
+PASS: BISR detect -> spare-row remap -> verification pass
+python3 reference/test_fuse_shadow_model.py
+PASS: BISR fuse-shadow parity model
+python3 reference/test_boundary_scan_model.py
+PASS: boundary-scan capture/shift/update reference model
+python3 reference/test_ieee1500_model.py
+PASS: IEEE-1500-inspired WIR/WBR serial model
+python3 reference/test_scan_stitch_planner.py
+PASS: clock-domain-aware scan planner balances 4 chains and marks lockups
+python3 tools/scan_stitch_planner.py dft/scan_planning/scan_cells.example.csv --chains 4 --out results/scan_stitch_plan.example.csv
+wrote results/scan_stitch_plan.example.csv
+chain_lengths=[4, 4, 4, 4]
+imbalance_pct=0.00
+lockups_required=8
+python3 tools/scan_lockup_checker.py results/scan_stitch_plan.example.csv --report results/scan_lockup_check.example.rpt
+domain_crossings=8
+missing_lockup_violations=0
+python3 reference/test_scan_lockup_checker.py
+PASS: normalized scan connectivity has lockups at all domain crossings
+python3 reference/test_fault_grading.py
+PASS: normalized ATPG/fault-grading metrics
+python3 tools/fault_grading.py dft/fault_grading/faults.example.csv --json-out results/fault_grading.example.json
+{
+  "overall": {
+    "total": 10,
+    "detected": 4,
+    "possibly_detected": 1,
+    "untestable": 2,
+    "untested": 2,
+    "aborted": 1,
+    "raw_detected_pct": 40.0,
+    "detected_over_testable_pct": 50.0
+  },
+  "models": {
+    "stuck_at": {
+      "total": 5,
+      "detected": 2,
+      "possibly_detected": 1,
+      "untestable": 1,
+      "untested": 1,
+      "aborted": 0,
+      "raw_detected_pct": 40.0,
+      "detected_over_testable_pct": 50.0
+    },
+    "transition": {
+      "total": 5,
+      "detected": 2,
+      "possibly_detected": 0,
+      "untestable": 1,
+      "untested": 1,
+      "aborted": 1,
+      "raw_detected_pct": 40.0,
+      "detected_over_testable_pct": 50.0
+    }
+  }
+}
+python3 reference/test_bisr_fuse_packet.py
+PASS: project-local BISR repair packet parity
+python3 tools/bisr_fuse_packet.py --bad-row 17 --out results/bisr_repair_packet.example.json
+wrote results/bisr_repair_packet.example.json
+python3 tools/timing_eco_planner.py pd/eco/timing_violations.example.csv --out results/timing_eco_plan.example.csv
+wrote results/timing_eco_plan.example.csv: 4 items
+python3 tools/check_repo.py
+PASS: repository integrity (60 required artifacts + v4 scan/BISR/wrapper checks)
+python3 tools/sv_structure_check.py
+PASS: structural sanity for 33 SystemVerilog files (not a compile)
+python3 tools/bsdl_stub_generator.py
+wrote results/dft_pd16_bsdl_review_stub.txt (16 boundary bits, 16 pin records)
+python3 tools/qor_summary.py --demo
+{
+  "note": "demo parser output only; no EDA result is claimed",
+  "area": null,
+  "setup_wns": null,
+  "hold_wns": null,
+  "scan_chains": 4
+}
+python3 scripts/signoff/signoff_scorecard.py
+wrote results/signoff_scorecard.md: INCOMPLETE
+python3 scripts/signoff/release_dashboard.py
+wrote /mnt/data/DFT_Backend_Physical_Design_Project_v4_work/DFT_Backend_Physical_Design_Project/results/release_dashboard.md: INCOMPLETE
+python3 scripts/signoff/make_handoff_manifest.py README.md VERSION --out results/demo_handoff_manifest.json
+wrote results/demo_handoff_manifest.json (2 artifacts)
+python3 tools/release_audit.py
+Release audit — required signoff evidence:
+  TBD   scan_netlist
+  TBD   postroute_netlist
+  TBD   setup_report
+  TBD   hold_report
+  TBD   si_setup_report
+  TBD   si_hold_report
+  TBD   noise_report
+  TBD   low_power_dft
+  TBD   atpg_stuck_at
+  TBD   atpg_transition
+  TBD   scan_lockup_check
+  TBD   wrapper_dft_check
+  TBD   post_repair_mbist
+  TBD   formality
+  TBD   ir_em
+  TBD   antenna
+  TBD   density_fill
+  TBD   drc
+  TBD   lvs
+  TBD   handoff_manifest
+Supporting/generated collateral:
+  PASS  signoff_scorecard
+  PASS  release_dashboard
+  PASS  bsdl_review_stub
+  PASS  scan_stitch_plan_demo
+  PASS  fault_grading_demo
+  PASS  bisr_repair_packet_demo
+  PASS  timing_eco_plan_demo
+Overall: INCOMPLETE

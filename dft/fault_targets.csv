@@ -1,0 +1,4 @@
+fault_model,target_percent,notes
+stuck_at,95,baseline academic target
+transition,90,stretch target; requires at-speed methodology
+bridging,NA,optional based on ATPG license and library models

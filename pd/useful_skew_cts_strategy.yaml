@@ -1,0 +1,14 @@
+version: 1
+intent: review-only
+rules:
+  - keep_functional_and_test_clock_intent_separate
+  - do_not_apply_useful_skew_before_baseline_cts_is_clean
+  - review_setup_hold_scan_capture_and_jtag_after_skew_changes
+  - reextract_after_clock_or_route_ecos
+  - preserve_clock_gating_and_test_enable_checks
+required_evidence:
+  - pre_skew_clock_latency_and_skew
+  - post_skew_clock_latency_and_skew
+  - mcmm_setup_hold_comparison
+  - scan_shift_and_capture_timing
+  - power_and_transition_delta

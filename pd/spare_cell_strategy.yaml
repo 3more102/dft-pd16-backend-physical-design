@@ -1,0 +1,18 @@
+strategy: distributed_spares
+status: technology_mapping_required
+clusters:
+  placement: distributed_near_logic
+  density: project_dependent
+cell_classes:
+  - inverter
+  - buffer
+  - nand2
+  - nor2
+  - mux2
+  - xor2
+  - dff
+requirements:
+  - use_only_library_approved_spare_cells
+  - approved_tieoff_method
+  - preserve_from_optimization
+  - archive_name_and_location_inventory

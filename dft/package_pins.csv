@@ -1,0 +1,17 @@
+pin,direction,boundary_bit,role
+PAD_OUT0,out,0,demo_output
+PAD_OUT1,out,1,demo_output
+PAD_OUT2,out,2,demo_output
+PAD_OUT3,out,3,demo_output
+PAD_OUT4,out,4,demo_output
+PAD_OUT5,out,5,demo_output
+PAD_OUT6,out,6,demo_output
+PAD_OUT7,out,7,demo_output
+PAD_IN0,in,8,demo_input
+PAD_IN1,in,9,demo_input
+PAD_IN2,in,10,demo_input
+PAD_IN3,in,11,demo_input
+PAD_IN4,in,12,demo_input
+PAD_IN5,in,13,demo_input
+PAD_IN6,in,14,demo_input
+PAD_IN7,in,15,demo_input

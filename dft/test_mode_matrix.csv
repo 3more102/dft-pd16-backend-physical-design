@@ -1,0 +1,7 @@
+mode,test_mode,scan_enable,lbist_enable,mbist_start,primary_clock,purpose
+FUNCTIONAL,0,0,0,0,FUNC_CLK,normal operation
+SCAN_SHIFT,1,1,0,0,SCAN_CLK,shift ATPG state
+SCAN_CAPTURE,1,0,0,0,CAPTURE_CLK,launch/capture ATPG
+LBIST,1,0,1,0,FUNC_OR_TEST_CLK,logic self-test demonstration
+MBIST,1,0,0,pulse,FUNC_CLK,memory self-test
+JTAG,depends,depends,0,0,TCK,TAP access/configuration

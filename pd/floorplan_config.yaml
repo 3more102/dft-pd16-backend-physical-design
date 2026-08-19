@@ -1,0 +1,16 @@
+design: dft_pd16_soc
+initial_core_utilization: 0.65
+aspect_ratio: 1.0
+core_offset_um: [10, 10, 10, 10]
+macro_strategy:
+  scratchpad:
+    implementation: behavioral_by_default
+    real_flow: replace_with_pdk_sram_macro
+    halo: pdk_and_congestion_dependent
+pin_groups:
+  functional: [start, opcode, src_a, src_b, dst, imm, result, busy, done]
+  scan: [test_mode, scan_enable, scan_in, scan_out]
+  jtag: [tck, trst_n, tms, tdi, tdo]
+  memory: [mem_en, mem_we, mem_addr, mem_wdata, mem_rdata]
+notes:
+  - Numeric halo, PG layer, track and via choices are deliberately PDK-specific.

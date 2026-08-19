@@ -1,0 +1,23 @@
+# Tapeout release checklist
+
+- [ ] RTL/netlist release tagged and checksummed.
+- [ ] Functional regression passing.
+- [ ] DFT DRC clean.
+- [ ] Scan-chain connectivity and chain balance reviewed.
+- [ ] Stuck-at ATPG target met or exceptions documented.
+- [ ] Transition ATPG target met or exceptions documented.
+- [ ] MBIST healthy-memory test passing; fault-injection evidence archived.
+- [ ] Formal/LEC clean for synthesis and any logic ECO.
+- [ ] MCMM setup clean.
+- [ ] MCMM hold clean.
+- [ ] Max transition/capacitance/fanout clean.
+- [ ] Clock skew/latency reviewed in functional and test modes.
+- [ ] Routed parasitics extracted.
+- [ ] Static/dynamic IR reviewed.
+- [ ] EM reviewed.
+- [ ] Antenna/density/fill complete as required.
+- [ ] DRC zero unwaived errors.
+- [ ] LVS clean.
+- [ ] Final GDS/OASIS and LVS netlist checksummed.
+- [ ] SDF/SPEF/SDC release package archived when licensing permits.
+- [ ] Signoff scorecard contains no TBD fields.

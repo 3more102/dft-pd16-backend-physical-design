@@ -1,0 +1,11 @@
+fault_id,model,status
+SA_0001,stuck_at,DETECTED
+SA_0002,stuck_at,DETECTED
+SA_0003,stuck_at,UNTESTABLE
+SA_0004,stuck_at,UNTESTED
+SA_0005,stuck_at,POSSIBLY_DETECTED
+TR_0001,transition,DETECTED
+TR_0002,transition,DETECTED
+TR_0003,transition,ABORTED
+TR_0004,transition,UNTESTED
+TR_0005,transition,UNTESTABLE

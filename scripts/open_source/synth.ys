@@ -1,0 +1,18 @@
+read_verilog -sv \
+  ../../rtl/alu16.sv \
+  ../../rtl/regfile16x16.sv \
+  ../../rtl/scratchpad_64x16.sv \
+  ../../rtl/lfsr16.sv \
+  ../../rtl/misr16.sv \
+  ../../rtl/mbist_controller.sv \
+  ../../rtl/jtag_tap.sv \
+  ../../rtl/dft_pd16_core.sv \
+  ../../rtl/dft_pd16_top.sv \
+  ../../rtl/dft_pd16_soc.sv
+hierarchy -check -top dft_pd16_soc
+proc; opt; memory; opt
+synth -top dft_pd16_soc
+abc -liberty $::env(LIBERTY)
+clean
+write_verilog ../../results/dft_pd16_soc_yosys.v
+stat -liberty $::env(LIBERTY)

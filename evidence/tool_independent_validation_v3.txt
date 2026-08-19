@@ -1,0 +1,53 @@
+DFT-PD16 v3.0.0 tool-independent validation
+Generated: 2026-08-20
+
+python3 reference/run_reference_tests.py
+PASS: 8 ALU vectors, core sequence, LFSR/MISR checks; signature=0xFFFF
+python3 reference/test_mbist_algorithm.py
+PASS: MBIST March model detects injected stuck-at-0 and stuck-at-1 faults
+python3 reference/test_bisr_model.py
+PASS: BISR first-failure row repair/remap model
+python3 reference/test_boundary_scan_model.py
+PASS: boundary-scan capture/shift/update reference model
+python3 tools/sv_structure_check.py
+PASS: structural sanity for 24 SystemVerilog files (not a compile)
+python3 tools/check_repo.py
+PASS: repository integrity (43 required artifacts + scan/MBIST/JTAG/Boundary/BISR/IJTAG checks)
+python3 tools/qor_summary.py --demo
+{
+  "note": "demo parser output only; no EDA result is claimed",
+  "area": null,
+  "setup_wns": null,
+  "hold_wns": null,
+  "scan_chains": 4
+}
+python3 tools/bsdl_stub_generator.py
+wrote results/dft_pd16_bsdl_review_stub.txt (16 boundary bits, 16 pin records)
+python3 scripts/signoff/signoff_scorecard.py
+wrote results/signoff_scorecard.md: INCOMPLETE
+python3 scripts/signoff/release_dashboard.py
+wrote /mnt/data/DFT_Backend_Physical_Design_Project/results/release_dashboard.md: INCOMPLETE
+python3 scripts/signoff/make_handoff_manifest.py README.md VERSION --out results/demo_handoff_manifest.json
+wrote results/demo_handoff_manifest.json (2 artifacts)
+python3 tools/release_audit.py
+Release audit — required signoff evidence:
+  TBD   scan_netlist
+  TBD   postroute_netlist
+  TBD   setup_report
+  TBD   hold_report
+  TBD   atpg_stuck_at
+  TBD   atpg_transition
+  TBD   formality
+  TBD   ir_em
+  TBD   antenna
+  TBD   density_fill
+  TBD   drc
+  TBD   lvs
+  TBD   handoff_manifest
+Supporting/generated collateral:
+  PASS  signoff_scorecard
+  PASS  release_dashboard
+  PASS  bsdl_review_stub
+Overall: INCOMPLETE
+python3 tools/project_manifest.py
+wrote MANIFEST.json: version=3.0.0 files=118

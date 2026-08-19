@@ -1,0 +1,17 @@
+# DFT-PD16 low-power intent TEMPLATE
+# This file is not claimed as PDK-qualified. Adapt hierarchy and supply names to
+# the selected UPF version, library and implementation methodology.
+
+create_power_domain PD_TOP -include_scope
+create_supply_port VDD
+create_supply_port VSS
+create_supply_net VDD -domain PD_TOP
+create_supply_net VSS -domain PD_TOP
+connect_supply_net VDD -ports VDD
+connect_supply_net VSS -ports VSS
+set_domain_supply_net PD_TOP -primary_power_net VDD -primary_ground_net VSS
+
+# Future hierarchical split example:
+# create_power_domain PD_MEM -elements {u_sram}
+# add_power_state, isolation, retention and power-switch commands belong here
+# after the technology power architecture is frozen.

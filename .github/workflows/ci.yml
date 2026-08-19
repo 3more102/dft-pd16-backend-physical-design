@@ -1,0 +1,34 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  project-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 reference/run_reference_tests.py
+      - run: python3 reference/test_mbist_algorithm.py
+      - run: python3 reference/test_bisr_model.py
+      - run: python3 reference/test_bisr_end_to_end.py
+      - run: python3 reference/test_fuse_shadow_model.py
+      - run: python3 reference/test_boundary_scan_model.py
+      - run: python3 reference/test_ieee1500_model.py
+      - run: python3 reference/test_scan_stitch_planner.py
+      - run: python3 tools/scan_stitch_planner.py dft/scan_planning/scan_cells.example.csv --chains 4 --out results/scan_stitch_plan.example.csv
+      - run: python3 tools/scan_lockup_checker.py results/scan_stitch_plan.example.csv --report results/scan_lockup_check.example.rpt
+      - run: python3 reference/test_scan_lockup_checker.py
+      - run: python3 reference/test_fault_grading.py
+      - run: python3 tools/fault_grading.py dft/fault_grading/faults.example.csv --json-out results/fault_grading.example.json
+      - run: python3 reference/test_bisr_fuse_packet.py
+      - run: python3 tools/bisr_fuse_packet.py --bad-row 17 --out results/bisr_repair_packet.example.json
+      - run: python3 tools/timing_eco_planner.py pd/eco/timing_violations.example.csv --out results/timing_eco_plan.example.csv
+      - run: python3 tools/check_repo.py
+      - run: python3 tools/sv_structure_check.py
+      - run: python3 tools/bsdl_stub_generator.py
+      - run: python3 tools/qor_summary.py --demo
+      - run: python3 scripts/signoff/signoff_scorecard.py
+      - run: python3 scripts/signoff/release_dashboard.py
+      - run: python3 scripts/signoff/make_handoff_manifest.py README.md VERSION --out results/demo_handoff_manifest.json
+      - run: python3 tools/release_audit.py
