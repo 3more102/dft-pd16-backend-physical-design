@@ -23,6 +23,7 @@ wrapper:
 	python3 reference/test_ieee1500_model.py
 scanplan:
 	python3 reference/test_scan_stitch_planner.py
+	python3 reference/test_scan_stitch_balance.py
 	python3 tools/scan_stitch_planner.py dft/scan_planning/scan_cells.example.csv --chains 4 --out results/scan_stitch_plan.example.csv
 lockupcheck: scanplan
 	python3 tools/scan_lockup_checker.py results/scan_stitch_plan.example.csv --report results/scan_lockup_check.example.rpt

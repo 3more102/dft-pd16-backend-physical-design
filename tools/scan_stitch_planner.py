@@ -33,10 +33,13 @@ def plan(cells,n_chains):
     domains=defaultdict(list)
     for c in cells: domains[c['clock_domain']].append(c)
     chains=[[] for _ in range(n_chains)]
+    next_chain=0
     for domain in sorted(domains):
-        seq=serpentine(domains[domain]); chunks=[[] for _ in range(n_chains)]
-        for i,c in enumerate(seq): chunks[i%n_chains].append(c)
-        for ci,chunk in enumerate(chunks): chains[ci].extend(chunk)
+        # Continue the round-robin across clock groups instead of assigning
+        # every remainder to the same chains. Domain groups stay contiguous.
+        for c in serpentine(domains[domain]):
+            chains[next_chain].append(c)
+            next_chain=(next_chain+1)%n_chains
     output=[]; lockups=0
     for ci,chain in enumerate(chains):
         prev_domain=None
