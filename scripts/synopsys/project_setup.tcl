@@ -14,7 +14,7 @@ if {![info exists env(SAED90_DB)]} {
     set TARGET_LIB $env(SAED90_DB)
 }
 set_app_var target_library [list $TARGET_LIB]
-set_app_var link_library "* $TARGET_LIB"
+set_app_var link_library [list * $TARGET_LIB]
 
 set RTL_FILES [list \
     $RTL_DIR/alu16.sv \
