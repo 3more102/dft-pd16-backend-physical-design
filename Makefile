@@ -27,6 +27,7 @@ scanplan:
 lockupcheck: scanplan
 	python3 tools/scan_lockup_checker.py results/scan_stitch_plan.example.csv --report results/scan_lockup_check.example.rpt
 	python3 reference/test_scan_lockup_checker.py
+	python3 reference/test_scan_lockup_input.py
 faultgrade:
 	python3 reference/test_fault_grading.py
 	python3 tools/fault_grading.py dft/fault_grading/faults.example.csv --json-out results/fault_grading.example.json
