@@ -3,6 +3,8 @@
 import argparse,json
 from pathlib import Path
 def make_packet(valid:int,bad_row:int,addr_w:int=6):
+    if addr_w < 1:
+        raise ValueError('addr_w must be positive')
     if valid not in (0,1): raise ValueError('valid must be 0 or 1')
     if not 0<=bad_row<(1<<addr_w): raise ValueError('bad_row out of range')
     parity=valid
