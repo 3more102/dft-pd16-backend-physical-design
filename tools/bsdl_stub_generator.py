@@ -5,8 +5,34 @@ ap=argparse.ArgumentParser(description='Generate a BSDL-style review stub; not a
 ap.add_argument('--pins', default='dft/package_pins.csv')
 ap.add_argument('--out', default='results/dft_pd16_bsdl_review_stub.txt')
 a=ap.parse_args()
-rows=list(csv.DictReader(open(a.pins)))
-width=max(int(r['boundary_bit']) for r in rows)+1
+# This is a review stub for the project's fixed 16-bit demo TAP BSR, not
+# a general package generator. An incomplete map cannot change that length.
+width = 16
+with open(a.pins, newline='') as source:
+    rows = list(csv.DictReader(source))
+
+bits = set()
+pins = set()
+for lineno, row in enumerate(rows, start=2):
+    try:
+        bit = int(row.get('boundary_bit') or '')
+    except ValueError:
+        ap.error(f'line {lineno}: invalid boundary bit')
+    pin = (row.get('pin') or '').strip()
+    if not 0 <= bit < width:
+        ap.error(f'line {lineno}: boundary bit {bit} is out of range')
+    if bit in bits:
+        ap.error(f'line {lineno}: duplicate boundary bit {bit}')
+    if not pin:
+        ap.error(f'line {lineno}: missing pin name')
+    if pin in pins:
+        ap.error(f'line {lineno}: duplicate pin {pin}')
+    bits.add(bit)
+    pins.add(pin)
+
+missing = sorted(set(range(width)) - bits)
+if missing:
+    ap.error(f'missing boundary bit indices: {", ".join(map(str, missing))}')
 lines=[
 '-- DFT-PD16 BSDL-STYLE REVIEW STUB',
 '-- NOT package-qualified BSDL. Generate/validate real BSDL with the DFT/package flow.',
