@@ -15,18 +15,22 @@ required=[
  'docs/dft_strategy.md','docs/physical_design_flow.md','docs/scan_aware_physical_design.md','docs/jtag_mbist_architecture.md','docs/boundary_ijtag_bisr_architecture.md','docs/low_power_dft.md','docs/hierarchical_physical_design.md','docs/package_boundary_scan.md','docs/spare_cell_eco.md','docs/antenna_metal_fill.md','docs/mcmm_strategy.md','docs/tapeout_release_checklist.md',
  'docs/clock_domain_scan_lockup.md','docs/ieee1500_core_wrapper.md','docs/bisr_redundancy_fuse_flow.md','docs/atpg_fault_grading.md','docs/si_crosstalk_useful_skew_eco.md',
  'verification/assertions/dft_pd16_sva.sv','verification/boundary_scan/README.md']
-missing=[p for p in required if not (ROOT/p).exists()]
+missing=[p for p in required if not (ROOT/p).is_file()]
 if missing:
     print('MISSING:',*missing,sep='\n  '); sys.exit(1)
+def require_token(token, content, path):
+    if token not in content:
+        sys.exit(f'missing DFT token {token} in {path}')
+
 text=(ROOT/'rtl/dft_pd16_soc.sv').read_text()
 for token in ['scan_enable','scan_in','scan_out','test_mode','lbist_signature','mbist_start','mbist_fail','tck','tdo','boundary_capture','boundary_update','bisr_repair_valid','scratchpad_64x16_redundant']:
-    assert token in text, f'missing DFT token {token}'
+    require_token(token, text, 'rtl/dft_pd16_soc.sv')
 mb=(ROOT/'rtl/mbist_controller.sv').read_text()
-for token in ['W0_UP','R0_UP_REQ','R1_DN_REQ','R0_DN_REQ','fail_addr']: assert token in mb
+for token in ['W0_UP','R0_UP_REQ','R1_DN_REQ','R0_DN_REQ','fail_addr']: require_token(token, mb, 'rtl/mbist_controller.sv')
 tap=(ROOT/'rtl/jtag_tap.sv').read_text()
-for token in ['TEST_LOGIC_RESET','SHIFT_DR','SHIFT_IR','IR_IDCODE','IR_USER1','IR_EXTEST','IR_SAMPLE','IR_BYPASS']: assert token in tap
+for token in ['TEST_LOGIC_RESET','SHIFT_DR','SHIFT_IR','IR_IDCODE','IR_USER1','IR_EXTEST','IR_SAMPLE','IR_BYPASS']: require_token(token, tap, 'rtl/jtag_tap.sv')
 ij=(ROOT/'rtl/ijtag_network.sv').read_text()
-for token in ['ijtag_sib','instrument0_status','instrument1_status']: assert token in ij
+for token in ['ijtag_sib','instrument0_status','instrument1_status']: require_token(token, ij, 'rtl/ijtag_network.sv')
 for path,tokens in {
  'rtl/ieee1500_wrapper_demo.sv':['WIR_EXTEST','WIR_INTEST','WIR_BYPASS'],
  'rtl/scan_lockup_latch.sv':['always_latch','scan_enable'],
@@ -34,5 +38,5 @@ for path,tokens in {
  'rtl/scratchpad_64x16_redundant.sv':['mem [0:64]',"7'd64"],
 }.items():
     txt=(ROOT/path).read_text()
-    for token in tokens: assert token in txt, f'missing {token} in {path}'
+    for token in tokens: require_token(token, txt, path)
 print(f'PASS: repository integrity ({len(required)} required artifacts + v4 scan/BISR/wrapper checks)')
