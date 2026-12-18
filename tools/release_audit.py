@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse, json
+import stat
 from pathlib import Path
 
 REQUIRED = {
@@ -34,7 +35,17 @@ SUPPORTING = {
     'timing_eco_plan_demo': ['results/timing_eco_plan.example.csv'],
 }
 
-def exists_any(root, paths): return any((root/p).is_file() for p in paths)
+def exists_any(root, paths):
+    for path in paths:
+        try:
+            info = (root / path).stat()
+        except (FileNotFoundError, NotADirectoryError):
+            continue
+        if stat.S_ISREG(info.st_mode) and info.st_size > 0:
+            return True
+    return False
+
+
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--root',default='.'); ap.add_argument('--json-out'); a=ap.parse_args(); root=Path(a.root)
     out={k:exists_any(root,v) for k,v in REQUIRED.items()}
