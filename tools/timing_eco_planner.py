@@ -13,10 +13,28 @@ def action(row):
     if typ in {'max_cap','capacitance'}: return 'buffer_load_or_resize_driver; inspect_fanout_partition'
     if typ in {'crosstalk','noise','si'}: return 'increase_spacing_or_shield_or_reroute_aggressor; reextract_si'
     return 'manual_review'
+def plan_rows(stream):
+    reader = csv.DictReader(stream, strict=True)
+    fields = reader.fieldnames or []
+    if len(set(fields)) != len(fields) or not {'path_id', 'check'} <= set(fields):
+        raise ValueError('Expected unique headers including path_id and check.')
+    rows = []
+    for row in reader:
+        if (None in row or None in row.values() or not row['path_id'].strip()
+                or not row['check'].strip()):
+            raise ValueError(f'Incomplete or malformed violation row at line {reader.line_num}.')
+        row['recommended_action'] = action(row)
+        rows.append(row)
+    return rows
+
+
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('violations',type=Path); ap.add_argument('--out',type=Path,default=Path('results/timing_eco_plan.csv')); a=ap.parse_args(); rows=[]
-    with a.violations.open(newline='') as f:
-        for r in csv.DictReader(f): r=dict(r); r['recommended_action']=action(r); rows.append(r)
+    try:
+        with a.violations.open(newline='') as f:
+            rows = plan_rows(f)
+    except (ValueError, csv.Error) as exc:
+        ap.error(str(exc))
     a.out.parent.mkdir(parents=True,exist_ok=True); fields=list(rows[0]) if rows else ['path_id','check','slack_ns','clock_domain','dominant_issue','recommended_action']
     if 'recommended_action' not in fields: fields.append('recommended_action')
     with a.out.open('w',newline='') as f: w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows(rows)
