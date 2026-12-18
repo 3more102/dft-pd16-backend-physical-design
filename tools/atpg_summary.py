@@ -12,7 +12,7 @@ def main():
     out={}
     for k,ps in PATTERNS.items():
         for p in ps:
-            m=re.search(p,txt,re.I)
+            m=re.search(r"^[ \t]*" + p + r"[ \t]*$",txt,re.I | re.M)
             if m: out[k]=float(m.group(1)) if 'pct' in k else int(m.group(1)); break
     print(json.dumps(out,indent=2))
     if a.json_out: Path(a.json_out).write_text(json.dumps(out,indent=2)+'\n')
