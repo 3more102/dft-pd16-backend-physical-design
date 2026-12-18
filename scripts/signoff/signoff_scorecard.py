@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import argparse, json
+import argparse, json, math
 from pathlib import Path
 
 FIELDS = [
@@ -27,9 +27,12 @@ FIELDS = [
 
 def evaluate(v, target, mode):
     if v is None: return 'TBD'
-    if mode == 'min': return 'PASS' if float(v) >= target else 'FAIL'
-    if mode == 'max': return 'PASS' if float(v) <= target else 'FAIL'
-    return 'PASS' if bool(v) is target else 'FAIL'
+    if mode == 'bool': return 'PASS' if v is target else 'FAIL'
+    if type(v) not in (int, float) or (type(v) is float and not math.isfinite(v)):
+        return 'FAIL'
+    if mode == 'min': return 'PASS' if v >= target else 'FAIL'
+    if mode == 'max': return 'PASS' if v <= target else 'FAIL'
+    return 'FAIL'
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--metrics', default='results/signoff_metrics.json'); ap.add_argument('--out', default='results/signoff_scorecard.md'); args=ap.parse_args()
