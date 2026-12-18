@@ -10,3 +10,12 @@ x=0
 for b in bits: x^=b
 assert x==0
 print('PASS: project-local BISR repair packet parity')
+invalid = []
+for width in (-3, 0):
+    try:
+        m.make_packet(1, 0, width)
+    except ValueError as error:
+        if 'addr_w must be positive' in str(error):
+            continue
+    invalid.append(width)
+assert not invalid, f'Incorrectly handled invalid address widths: {invalid}'
