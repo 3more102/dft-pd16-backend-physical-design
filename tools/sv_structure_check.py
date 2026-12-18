@@ -7,9 +7,9 @@ files=sorted((ROOT/'rtl').glob('*.sv'))+sorted((ROOT/'sim').glob('*.sv'))+sorted
 errors=[]
 for p in files:
     s=p.read_text()
-    # Strip // and /* */ comments for delimiter/module checks.
-    s=re.sub(r'/\*.*?\*/','',s,flags=re.S)
-    s=re.sub(r'//.*','',s)
+    # Mask comments, strings and escaped identifiers without shifting diagnostics.
+    ignored = r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\\\S+'
+    s=re.sub(ignored, lambda m: re.sub(r'[^\n]', ' ', m[0]), s, flags=re.S)
     nm=len(re.findall(r'\bmodule\b',s)); ne=len(re.findall(r'\bendmodule\b',s))
     if nm != ne: errors.append(f'{p.relative_to(ROOT)}: module={nm}, endmodule={ne}')
     pairs={'(':')','[':']','{':'}'}; stack=[]
