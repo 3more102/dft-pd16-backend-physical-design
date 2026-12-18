@@ -6,7 +6,7 @@ set RES_DIR $PROJ_ROOT/results
 if {![info exists env(SAED90_DB)]} {
     set TARGET_LIB saed90nm_max_hvt.db
 } else { set TARGET_LIB $env(SAED90_DB) }
-set_app_var link_path "* $TARGET_LIB"
+set_app_var link_path [list * $TARGET_LIB]
 
 read_verilog $RES_DIR/${DESIGN}_postroute.v
 current_design $DESIGN
