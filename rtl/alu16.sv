@@ -8,7 +8,7 @@ module alu16 (
     output logic        overflow
 );
     logic [16:0] tmp;
-    logic signed [15:0] sa, sb, sy;
+    logic signed [15:0] sa, sb;
 
     always_comb begin
         tmp      = 17'h0;
@@ -22,14 +22,12 @@ module alu16 (
             4'h0: begin // ADD
                 tmp = {1'b0,a} + {1'b0,b};
                 y = tmp[15:0]; carry = tmp[16];
-                sy = $signed(y);
-                overflow = (~(sa[15] ^ sb[15])) & (sy[15] ^ sa[15]);
+                overflow = (~(sa[15] ^ sb[15])) & (y[15] ^ sa[15]);
             end
             4'h1: begin // SUB
                 tmp = {1'b0,a} + {1'b0,~b} + 17'd1;
                 y = tmp[15:0]; carry = tmp[16];
-                sy = $signed(y);
-                overflow = (sa[15] ^ sb[15]) & (sy[15] ^ sa[15]);
+                overflow = (sa[15] ^ sb[15]) & (y[15] ^ sa[15]);
             end
             4'h2: y = a & b;
             4'h3: y = a | b;
