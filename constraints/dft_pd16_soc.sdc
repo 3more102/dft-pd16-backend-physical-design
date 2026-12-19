@@ -8,8 +8,23 @@ set_clock_transition 0.100 [get_clocks FUNC_CLK]
 create_clock -name TCK -period 100.000 [get_ports tck]
 set_clock_groups -asynchronous -group {FUNC_CLK} -group {TCK}
 
-set_input_delay  1.0 -clock FUNC_CLK [remove_from_collection [all_inputs] [get_ports {clk tck trst_n tms tdi}]]
-set_output_delay 1.0 -clock FUNC_CLK [remove_from_collection [all_outputs] [get_ports tdo]]
+# Synopsys tools use opaque collections; OpenSTA uses Tcl lists of port objects.
+proc dft_pd16_except_ports {ports names} {
+    if {[llength [info commands remove_from_collection]]} {
+        return [remove_from_collection $ports [get_ports $names]]
+    }
+    set result {}
+    foreach port $ports {
+        if {[lsearch -exact $names [get_full_name $port]] < 0} {
+            lappend result $port
+        }
+    }
+    return $result
+}
+
+set_input_delay  1.0 -clock FUNC_CLK [dft_pd16_except_ports [all_inputs] {clk tck rst_n trst_n tms tdi}]
+set_output_delay 1.0 -clock FUNC_CLK [dft_pd16_except_ports [all_outputs] {tdo}]
+rename dft_pd16_except_ports {}
 
 # Functional analysis: test controls inactive.
 set_case_analysis 0 [get_ports test_mode]
