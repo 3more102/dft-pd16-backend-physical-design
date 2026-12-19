@@ -26,6 +26,7 @@ module ieee1500_wrapper_demo #(
 
     logic [WIR_W-1:0] wir_shift, wir_latched;
     logic [WBR_W-1:0] wbr_shift;
+    wire [WBR_W:0] wbr_shift_chain = {wsi, wbr_shift};
     logic bypass_bit;
 
     assign wrapper_extest = (wir_latched == WIR_EXTEST);
@@ -57,7 +58,7 @@ module ieee1500_wrapper_demo #(
                     if (capture_wr)
                         wbr_shift <= core_capture;
                     else if (shift_wr)
-                        wbr_shift <= {wsi, wbr_shift[WBR_W-1:1]};
+                        wbr_shift <= wbr_shift_chain[WBR_W:1];
                     if (update_wr)
                         wrapper_update <= wbr_shift;
                 end
