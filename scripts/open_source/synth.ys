@@ -1,10 +1,12 @@
 read_verilog -sv \
   ../../rtl/alu16.sv \
   ../../rtl/regfile16x16.sv \
-  ../../rtl/scratchpad_64x16.sv \
+  ../../rtl/scratchpad_64x16_redundant.sv \
   ../../rtl/lfsr16.sv \
   ../../rtl/misr16.sv \
   ../../rtl/mbist_controller.sv \
+  ../../rtl/bisr_controller_v2.sv \
+  ../../rtl/boundary_scan_register.sv \
   ../../rtl/jtag_tap.sv \
   ../../rtl/dft_pd16_core.sv \
   ../../rtl/dft_pd16_top.sv \
